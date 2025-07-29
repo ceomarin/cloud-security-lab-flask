@@ -1,0 +1,42 @@
+services:
+  app:
+    build:
+      context: ./service
+      target: production  # Usar la etapa de producción
+    container_name: flask_app
+    ports:
+      - "8000:8000"
+    #restart: unless-stopped 
+    volumes:
+      - ./service/source:/app/source  # Mapea el código fuente para desarrollo
+      - ./service/reports:/app/reports  # Mapea el directorio de informes
+    networks:
+      - app-network
+
+  test:
+    build:
+      context: ./service
+      target: test  # Usar la etapa de pruebas
+    container_name: flask_test
+    networks:
+      - app-network
+
+  nginx:
+    build:
+      context: ./nginx
+    container_name: nginx
+    ports:
+      - "80:80"
+    networks:
+      - app-network
+    volumes:
+      - nginx_logs:/var/log/nginx  # Mapea el volumen de logs de Nginx
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf 
+    #depends_on:
+    #  - app
+
+volumes:
+  nginx_logs:
+
+networks:
+  app-network:

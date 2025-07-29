@@ -26,8 +26,6 @@ venv.bak/
 
 # Docker
 *.dockerignore
-Dockerfile
-docker-compose.yml
 
 # Archivos de pruebas
 /tests/__pycache__/
