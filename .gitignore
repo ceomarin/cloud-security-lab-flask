@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Entornos virtuales
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.venv
+
+# Archivos de configuración de IDE
+.idea/
+.vscode/
+
+# Archivos de logs
+*.log
+# Archivos de logs
+*.coverage
+
+# Docker
+*.dockerignore
+Dockerfile
+docker-compose.yml
+
+# Archivos de pruebas
+/tests/__pycache__/
+
+# Archivos varios
+sonar-project.properties
